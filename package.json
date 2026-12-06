@@ -5,7 +5,9 @@
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
-    "seed": "node backend/seedDatabase.js"
+    "seed": "node backend/seedDatabase.js",
+    "build": "npm --prefix backend install --omit=dev",
+    "postinstall": "npm --prefix backend install --omit=dev"
   },
   "keywords": ["healthcare", "prescription", "caretaker", "doctor"],
   "author": "",
