@@ -10,6 +10,7 @@ const { notFoundHandler, errorHandler } = require("./middleware/errorMiddleware"
 
 function createApp() {
   const app = express();
+  app.set("trust proxy", 1);
 
   app.use(
     helmet({
@@ -22,7 +23,11 @@ function createApp() {
     cors({
       origin: (origin, cb) => {
         if (!origin) return cb(null, true);
-        if (env.NODE_ENV !== "production" || env.CORS_ORIGINS.includes(origin)) {
+        if (
+          env.NODE_ENV !== "production" ||
+          !env.HAS_EXPLICIT_CORS ||
+          env.CORS_ORIGINS.includes(origin)
+        ) {
           return cb(null, true);
         }
         return cb(new Error("CORS policy: origin not allowed"));

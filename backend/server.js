@@ -19,7 +19,7 @@ async function startServer() {
 
   const io = new Server(server, {
     cors: {
-      origin: env.NODE_ENV !== "production" ? true : env.CORS_ORIGINS,
+      origin: env.NODE_ENV !== "production" || !env.HAS_EXPLICIT_CORS ? true : env.CORS_ORIGINS,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
       credentials: true
     }

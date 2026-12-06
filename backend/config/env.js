@@ -8,6 +8,11 @@ if (isProd && (!jwtSecret || jwtSecret.length < 16)) {
   throw new Error("JWT_SECRET must be set and at least 16 characters in production.");
 }
 
+const defaultOrigins = ["http://localhost:5001", "http://127.0.0.1:5001", "http://localhost:3000"];
+if (process.env.RENDER_EXTERNAL_URL) {
+  defaultOrigins.push(process.env.RENDER_EXTERNAL_URL.trim());
+}
+
 module.exports = {
   PORT: Number(process.env.PORT) || 5001,
   MONGO_URI: process.env.MONGO_URI || "mongodb://127.0.0.1:27017/medibridge",
@@ -17,7 +22,8 @@ module.exports = {
   JWT_REFRESH_EXPIRES_IN: process.env.JWT_REFRESH_EXPIRES_IN || "7d",
   NODE_ENV: process.env.NODE_ENV || "development",
   CORS_ORIGINS: process.env.CORS_ORIGINS
-    ? process.env.CORS_ORIGINS.split(",").map((s) => s.trim())
-    : ["http://localhost:5001", "http://127.0.0.1:5001", "http://localhost:3000"],
+    ? process.env.CORS_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean)
+    : defaultOrigins,
+  HAS_EXPLICIT_CORS: Boolean(process.env.CORS_ORIGINS),
   MAX_UPLOAD_BYTES: 10 * 1024 * 1024 // 10MB
 };
