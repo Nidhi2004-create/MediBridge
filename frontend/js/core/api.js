@@ -1,6 +1,9 @@
-const API_ORIGIN = window.location.origin.includes(":5001")
-  ? window.location.origin
-  : "http://localhost:5001";
+const API_ORIGIN =
+  window.MB_API_ORIGIN ||
+  (window.location.protocol === "file:" ||
+  [":3000", ":5500", ":5173"].some((p) => window.location.origin.endsWith(p))
+    ? "http://localhost:5001"
+    : window.location.origin);
 
 const API_BASE = `${API_ORIGIN}/api/v1`;
 
