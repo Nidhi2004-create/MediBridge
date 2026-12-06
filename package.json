@@ -1,0 +1,13 @@
+{
+  "name": "medibridge",
+  "version": "1.0.0",
+  "description": "MediBridge Smart Healthcare Platform",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "seed": "node backend/seedDatabase.js"
+  },
+  "keywords": ["healthcare", "prescription", "caretaker", "doctor"],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,8 +1,18 @@
 const express = require("express");
 const router = express.Router();
-const { getAllDoctors } = require("../controllers/doctorController");
+const doctorController = require("../controllers/doctorController");
+const { authenticate, authorizeRoles } = require("../middleware/authMiddleware");
 
-// GET http://localhost:5001/api/doctors
-router.get("/", getAllDoctors);
+// Public verified specialist browsing
+router.get("/", doctorController.listPublicDoctors);
+router.get("/me/overview", authenticate, authorizeRoles("DOCTOR"), doctorController.getMyOverview);
+router.get("/me/patients", authenticate, authorizeRoles("DOCTOR"), doctorController.getMyPatients);
+router.post(
+  "/patients/:patientId/clinical-notes",
+  authenticate,
+  authorizeRoles("DOCTOR"),
+  doctorController.addClinicalNote
+);
+router.get("/:id", doctorController.getPublicDoctorById);
 
 module.exports = router;

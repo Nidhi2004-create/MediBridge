@@ -1,11 +1,14 @@
 const express = require("express");
 const router = express.Router();
-const { signupPatient, loginPatient } = require("../controllers/patientAuthController");
+const { signupPatient, loginPatient, getMe } = require("../controllers/patientAuthController");
 
-// This maps the URL "/signup" to your signup function
+// POST /api/patient-auth/signup
 router.post("/signup", signupPatient);
 
-// This maps the URL "/login" to your login function
+// POST /api/patient-auth/login
 router.post("/login", loginPatient);
+
+// GET /api/patient-auth/me/:id
+router.get("/me/:id", getMe);
 
 module.exports = router;

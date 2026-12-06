@@ -1,14 +1,13 @@
 const express = require("express");
 const router = express.Router();
-const { bookAppointment, getDoctorAppointments, getAllAppointments } = require("../controllers/appointmentController");
+const appointmentController = require("../controllers/appointmentController");
+const { authenticate, authorizeRoles } = require("../middleware/authMiddleware");
 
-// POST: Save new appointment
-router.post("/", bookAppointment);
+router.use(authenticate);
 
-// GET: Get all appointments
-router.get("/", getAllAppointments);
-
-// GET: Get appointments for a specific doctor
-router.get("/doctor/:doctorId", getDoctorAppointments);
+router.post("/", authorizeRoles("PATIENT", "FAMILY_MEMBER"), appointmentController.bookAppointment);
+router.get("/", appointmentController.getMyAppointments);
+router.patch("/:id/status", authorizeRoles("DOCTOR"), appointmentController.updateAppointmentStatus);
+router.post("/:id/cancel", authorizeRoles("PATIENT", "FAMILY_MEMBER"), appointmentController.cancelAppointment);
 
 module.exports = router;

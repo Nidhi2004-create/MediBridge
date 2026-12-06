@@ -1,177 +1,462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diet Planner</title>
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: "Poppins", sans-serif;
-            margin: 0;
-            background: #f6f9fc;
-            color: #333;
-        }
-
-        .header {
-            background: #0077b6;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 90%;
-            margin: 20px auto;
-        }
-
-        .section-title {
-            font-size: 22px;
-            margin: 20px 0 10px;
-            font-weight: 600;
-            color: #0077b6;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 25px;
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        th, td {
-            padding: 12px;
-            border: 1px solid #eee;
-            text-align: left;
-        }
-
-        th {
-            background: #0077b6;
-            color: white;
-        }
-
-        .food-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 12px;
-        }
-
-        .food-card {
-            background: white;
-            border-radius: 10px;
-            text-align: center;
-            padding-bottom: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .food-card img {
-            width: 100%;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 10px 10px 0 0;
-        }
-
-        canvas {
-            width: 100% !important;
-            max-width: 420px;
-            margin: auto;
-            display: block;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Nutrition & Diet Planner | MediBridge</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .diet-header-banner {
+      background: radial-gradient(circle at 90% 20%, var(--brand-mint-soft) 0%, #FFFFFF 55%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 40px 24px;
+    }
+    .diet-header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .diet-container {
+      max-width: 1160px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+    }
+    .food-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .food-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth);
+    }
+    .food-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .food-img-wrap {
+      overflow: hidden;
+      height: 124px;
+      position: relative;
+    }
+    .food-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .food-card:hover img { transform: scale(1.05); }
+    .food-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--brand-teal);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+    }
+    .food-body {
+      padding: 12px 14px;
+    }
+    .food-body strong {
+      font-size: 14px;
+      color: var(--text-dark);
+      display: block;
+    }
+    .food-body span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .glass-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .glass-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-offwhite);
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.16s var(--ease-smooth);
+    }
+    .glass-btn:hover { border-color: var(--brand-teal); color: var(--brand-teal); }
+    .glass-btn.drank {
+      background: var(--brand-mint);
+      border-color: var(--brand-teal);
+      color: var(--brand-teal);
+      box-shadow: var(--shadow-xs);
+    }
+    .bmi-scale {
+      display: grid;
+      grid-template-columns: 18.5fr 6.5fr 5fr 10fr;
+      height: 10px;
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-top: 14px;
+      border: 1px solid var(--border-color);
+    }
+  </style>
 </head>
+<body style="background:var(--bg-offwhite);">
+  <header style="background:rgba(255,255,255,0.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--border-color); padding:14px 32px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:40;">
+    <a href="/index.html" style="display:flex; align-items:center; gap:12px;">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 13h3.2l2.1-5.2L13 17l2.3-4H20" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="19.5" cy="7.5" r="2.5" fill="#F08A5D"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">MediBridge</div>
+        <div class="brand-role-tag">Clinical Nutrition</div>
+      </div>
+    </a>
+    <nav style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+      <a href="/index.html" class="btn btn-sm btn-outline">Home</a>
+      <a href="/list.html" class="btn btn-sm btn-outline">Doctors</a>
+      <a href="/book.html" class="btn btn-sm btn-outline">Book Appointment</a>
+      <a href="/login.html" class="btn btn-sm btn-primary" id="dietPortalBtn">Sign In</a>
+    </nav>
+  </header>
 
-<body>
+  <section class="diet-header-banner">
+    <div class="diet-header-inner">
+      <div>
+        <span class="badge badge-teal"><i class="fa-solid fa-leaf"></i> Clinical Nutrition & Hydration</span>
+        <h1 style="font-size:32px; font-weight:800; margin-top:10px;">Diet & Daily Hydration Planner</h1>
+        <p style="color:var(--text-muted); font-size:15px; margin-top:4px;">
+          Condition-aware meal schedules, BMI health check, and daily hydration tracking.
+        </p>
+      </div>
+      <div id="dietSyncBadge" class="badge badge-coral">Template Mode (Sign in to save to record)</div>
+    </div>
+  </section>
 
-    <div class="header">
-        <h1>Healthy Diet Planner 🍽️</h1>
-        <p>Daily Nutritional Schedule</p>
+  <main class="diet-container">
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;" id="planSelector">
+      <button type="button" class="btn btn-sm btn-primary plan-btn" data-plan="diabetes">Diabetic Friendly (Low-GI)</button>
+      <button type="button" class="btn btn-sm btn-outline plan-btn" data-plan="heart">Heart Healthy (Low Sodium)</button>
+      <button type="button" class="btn btn-sm btn-outline plan-btn" data-plan="protein">High Protein & Recovery</button>
+      <button type="button" class="btn btn-sm btn-outline plan-btn" data-plan="general">General Balanced Wellness</button>
     </div>
 
-    <div class="container">
-
-        <!-- Meal Plan Table -->
-        <div class="section-title">Meal Plan</div>
-        <table>
-            <tr>
-                <th>Meal</th>
-                <th>Food Item</th>
-                <th>Calories</th>
-            </tr>
-            <tr>
-                <td>Breakfast</td>
-                <td>Oats + Banana + Milk</td>
-                <td>350 kcal</td>
-            </tr>
-            <tr>
-                <td>Lunch</td>
-                <td>Brown Rice + Dal + Salad</td>
-                <td>500 kcal</td>
-            </tr>
-            <tr>
-                <td>Snacks</td>
-                <td>Fruits + Green Tea</td>
-                <td>200 kcal</td>
-            </tr>
-            <tr>
-                <td>Dinner</td>
-                <td>Chapati + Paneer + Veggies</td>
-                <td>450 kcal</td>
-            </tr>
-            <tr>
-                <th colspan="2">Total</th>
-                <th>1500 kcal</th>
-            </tr>
-        </table>
-
-        <!-- Food Options Images -->
-        <div class="section-title">Recommended Healthy Foods</div>
-        <div class="food-gallery">
-            <div class="food-card">
-                <img src="assets\oats.jpg" alt="Oats">
-                <p>Oats</p>
-            </div>
-            <div class="food-card">
-                <img src="assets\salad.jpg" alt="Salad">
-                <p>Green Salad</p>
-            </div>
-            <div class="food-card">
-                <img src="assets\fruits.jpg" alt="Fruits">
-                <p>Fresh Fruits</p>
-            </div>
-            <div class="food-card">
-                <img src="assets\paneer.jpg" alt="Paneer">
-                <p>Paneer</p>
-            </div>
-            <div class="food-card">
-                <img src="assets\vege.jpg" alt="Vegetables">
-                <p>Vegetables</p>
-            </div>
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="planTitleText">Diabetic Friendly Meal Schedule (Low Glycemic Index)</h2>
+          <p class="card-subtitle">Structured meal timings aligned with medication schedules</p>
         </div>
-
-        <!-- Calories Chart -->
-        <div class="section-title">Calorie Breakdown</div>
-        <canvas id="calorieChart"></canvas>
+        <span class="badge badge-teal" id="totalCalBadge">1,420 kcal target</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Meal Window</th>
+              <th>Recommended Clinical Diet</th>
+              <th style="text-align:right;">Calories</th>
+              <th style="text-align:center;">Status</th>
+            </tr>
+          </thead>
+          <tbody id="mealTableBody"></tbody>
+        </table>
+      </div>
     </div>
 
-    <!-- Pie Chart Script -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>
-        new Chart(document.getElementById('calorieChart'), {
-            type: 'pie',
-            data: {
-                labels: ['Breakfast', 'Lunch', 'Snacks', 'Dinner'],
-                datasets: [{
-                    data: [350, 500, 200, 450],
-                    borderWidth: 1
-                }]
-            }
-        });
-    </script>
+    <div style="margin-bottom:14px;">
+      <h2 class="card-title">Recommended Healing Foods</h2>
+    </div>
+    <div class="food-gallery">
+      <div class="food-card">
+        <div class="food-img-wrap"><img src="/assets/oats.jpg" alt="Oats"><span class="food-tag">Low-GI</span></div>
+        <div class="food-body"><strong>Fiber-Rich Oats</strong><span>Sustained glucose release</span></div>
+      </div>
+      <div class="food-card">
+        <div class="food-img-wrap"><img src="/assets/salad.jpg" alt="Salad"><span class="food-tag">Hydrating</span></div>
+        <div class="food-body"><strong>Fresh Green Salad</strong><span>Micronutrients & fiber</span></div>
+      </div>
+      <div class="food-card">
+        <div class="food-img-wrap"><img src="/assets/fruits.jpg" alt="Fruits"><span class="food-tag">Antioxidants</span></div>
+        <div class="food-body"><strong>Low-GI Fresh Fruits</strong><span>Controlled natural energy</span></div>
+      </div>
+      <div class="food-card">
+        <div class="food-img-wrap"><img src="/assets/paneer.jpg" alt="Paneer"><span class="food-tag">High Protein</span></div>
+        <div class="food-body"><strong>Paneer / Tofu</strong><span>Lean muscle support</span></div>
+      </div>
+      <div class="food-card">
+        <div class="food-img-wrap"><img src="/assets/vege.jpg" alt="Vegetables"><span class="food-tag">Heart Safe</span></div>
+        <div class="food-body"><strong>Leafy Vegetables</strong><span>Low sodium potassium</span></div>
+      </div>
+    </div>
 
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:12px;">Calorie Distribution</h3>
+        <div style="height:240px;"><canvas id="calorieChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" style="margin-bottom:12px;">BMI Health Tool</h3>
+        <form id="bmiForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Height (cm)</label>
+              <input type="number" class="form-control" id="bmiHeight" value="172" min="60" max="250" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Weight (kg)</label>
+              <input type="number" class="form-control" id="bmiWeight" value="70" min="15" max="300" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Calculate BMI</button>
+        </form>
+        <div id="bmiResultBox" style="display:none; margin-top:16px; padding:16px; background:var(--bg-offwhite); border:1px solid var(--border-color); border-radius:var(--radius-sm); text-align:center;">
+          <div style="font-size:24px; font-weight:800; color:var(--brand-teal);" id="bmiValue">23.7</div>
+          <div style="margin-top:6px;" id="bmiCategoryWrap"></div>
+          <div class="bmi-scale" title="Underweight | Normal | Overweight | Obese">
+            <div style="background:var(--brand-mint);"></div>
+            <div style="background:var(--brand-teal);"></div>
+            <div style="background:var(--brand-coral);"></div>
+            <div style="background:var(--brand-coral-dark);"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-top:6px;">
+            <span>&lt;18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>30+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title">Daily Hydration Tracker</h3>
+          <p class="card-subtitle">Target: 8 glasses (2.0 L) — click any glass to update</p>
+        </div>
+        <span class="badge badge-teal" id="waterCountText">0 / 8 Glasses</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="waterProgressFill" style="width:50%;"></div>
+      </div>
+      <div class="glass-row" id="glassContainer"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { apiRequest, getAccessToken, getStoredUser } from "/js/core/api.js";
+    import { getDashboardPathForRole } from "/js/core/auth.js";
+    import { escapeHtml, showToast } from "/js/core/components.js";
+
+    const user = getStoredUser();
+    const isAuthenticated = Boolean(getAccessToken() && user);
+    if (isAuthenticated) {
+      const btn = document.getElementById("dietPortalBtn");
+      btn.textContent = "Back to Dashboard";
+      btn.href = getDashboardPathForRole(user.role);
+    }
+
+    const dietPlans = {
+      diabetes: {
+        title: "Diabetic Friendly Meal Schedule (Low Glycemic Index)",
+        meals: [
+          { slot: "Breakfast", time: "08:30 AM", name: "Steel-cut Oats + Flaxseeds + Almonds", calories: 340 },
+          { slot: "Lunch", time: "01:00 PM", name: "Brown Basmati Rice + Mixed Lentil Dal + Spinach Salad", calories: 480 },
+          { slot: "Snacks", time: "04:30 PM", name: "Roasted Chana + Sugar-free Green Tea + Guava", calories: 180 },
+          { slot: "Dinner", time: "08:00 PM", name: "Multigrain Roti (2) + Grilled Paneer / Tofu + Steamed Veggies", calories: 420 }
+        ]
+      },
+      heart: {
+        title: "Heart Healthy Schedule (DASH & Low Sodium)",
+        meals: [
+          { slot: "Breakfast", time: "08:30 AM", name: "Tomato Whole-Grain Toast + Chia Drink", calories: 320 },
+          { slot: "Lunch", time: "01:00 PM", name: "Millet Khichdi with Spinach & Steamed Broccoli", calories: 450 },
+          { slot: "Snacks", time: "04:30 PM", name: "Walnuts + Unsalted Seeds + Fresh Apple", calories: 210 },
+          { slot: "Dinner", time: "08:00 PM", name: "Clear Vegetable Soup + Whole Wheat Flatbread + Light Dal", calories: 380 }
+        ]
+      },
+      protein: {
+        title: "High Protein & Recovery Diet",
+        meals: [
+          { slot: "Breakfast", time: "08:30 AM", name: "Moong Dal Chilla + Greek Yogurt + Almonds", calories: 420 },
+          { slot: "Lunch", time: "01:00 PM", name: "Paneer Bhurji + Brown Rice + Sprouted Salad", calories: 560 },
+          { slot: "Snacks", time: "04:30 PM", name: "Boiled Sprout Chaat + Fresh Buttermilk", calories: 220 },
+          { slot: "Dinner", time: "08:00 PM", name: "Mixed Lentil Curry + 2 Rotis + Steamed Vegetables", calories: 460 }
+        ]
+      },
+      general: {
+        title: "General Balanced Wellness Plan",
+        meals: [
+          { slot: "Breakfast", time: "08:30 AM", name: "Oatmeal with Banana + Herbal Tea", calories: 350 },
+          { slot: "Lunch", time: "01:00 PM", name: "2 Rotis + Yellow Dal + Seasonal Vegetables", calories: 500 },
+          { slot: "Snacks", time: "04:30 PM", name: "Seasonal Fruits + Walnuts", calories: 200 },
+          { slot: "Dinner", time: "08:00 PM", name: "Vegetable Pulao + Cucumber Raita + Light Dal", calories: 450 }
+        ]
+      }
+    };
+
+    let calorieChart = null;
+    let livePlan = null;
+    let localWater = 4;
+
+    function updateChart(labels, values) {
+      const ctx = document.getElementById("calorieChart").getContext("2d");
+      const colors = ["#147D78", "#DCEFEB", "#F08A5D", "#263746", "#8DCAC5"];
+      if (calorieChart) {
+        calorieChart.data.labels = labels;
+        calorieChart.data.datasets[0].data = values;
+        calorieChart.update();
+      } else {
+        calorieChart = new window.Chart(ctx, {
+          type: "doughnut",
+          data: {
+            labels,
+            datasets: [{ data: values, backgroundColor: colors, borderWidth: 2, borderColor: "#FFFFFF" }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+        });
+      }
+    }
+
+    function renderPlan(meals, title, isLive = false) {
+      document.getElementById("planTitleText").textContent = title;
+      const total = meals.reduce((s, m) => s + (m.calories || 0), 0);
+      document.getElementById("totalCalBadge").textContent = `${total.toLocaleString()} kcal target`;
+
+      const tbody = document.getElementById("mealTableBody");
+      tbody.innerHTML = meals
+        .map(
+          (m) => `
+          <tr>
+            <td><strong>${escapeHtml(m.slot)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(m.time)}</small></td>
+            <td>${escapeHtml(m.name)}</td>
+            <td style="text-align:right; font-weight:700; color:var(--brand-teal);">${m.calories} kcal</td>
+            <td style="text-align:center;">
+              ${
+                isLive
+                  ? `<button type="button" class="btn btn-sm ${m.consumed ? "btn-primary" : "btn-outline"} toggle-meal-btn" data-mid="${m._id}">${m.consumed ? "Consumed" : "Mark Eaten"}</button>`
+                  : `<span class="badge badge-neutral">Template</span>`
+              }
+            </td>
+          </tr>`
+        )
+        .join("");
+
+      updateChart(meals.map((m) => m.slot), meals.map((m) => m.calories));
+
+      if (isLive) {
+        tbody.querySelectorAll(".toggle-meal-btn").forEach((b) => {
+          b.onclick = async () => {
+            const res = await apiRequest("/diet/toggle-meal", {
+              method: "POST",
+              body: JSON.stringify({ planId: livePlan._id, mealId: b.dataset.mid })
+            });
+            livePlan = res.data.plan;
+            renderPlan(livePlan.meals, livePlan.planName, true);
+            showToast(res.message);
+          };
+        });
+      }
+    }
+
+    function renderWater(count, target = 8) {
+      const pct = Math.min(100, Math.round((count / target) * 100));
+      document.getElementById("waterCountText").textContent = `${count} / ${target} Glasses (${(count * 0.25).toFixed(2)} L)`;
+      document.getElementById("waterProgressFill").style.width = `${pct}%`;
+
+      const box = document.getElementById("glassContainer");
+      box.innerHTML = Array.from({ length: target })
+        .map(
+          (_, i) =>
+            `<button type="button" class="glass-btn ${i < count ? "drank" : ""}" data-num="${i + 1}" aria-label="Glass ${i + 1}"><i class="fa-solid fa-glass-water"></i></button>`
+        )
+        .join("");
+
+      box.querySelectorAll(".glass-btn").forEach((b) => {
+        b.onclick = async () => {
+          const num = Number(b.dataset.num);
+          if (livePlan) {
+            const res = await apiRequest("/diet/water", {
+              method: "POST",
+              body: JSON.stringify({ planId: livePlan._id, amount: num })
+            });
+            livePlan = res.data.plan;
+            renderWater(livePlan.waterDrank, livePlan.targetWaterGlasses || 8);
+            showToast("Hydration saved to your record");
+          } else {
+            localWater = num;
+            renderWater(localWater, 8);
+          }
+        };
+      });
+    }
+
+    document.querySelectorAll(".plan-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".plan-btn").forEach((b) => {
+          b.className = "btn btn-sm btn-outline plan-btn";
+        });
+        btn.className = "btn btn-sm btn-primary plan-btn";
+        const p = dietPlans[btn.dataset.plan];
+        renderPlan(p.meals, p.title, false);
+      };
+    });
+
+    document.getElementById("bmiForm").onsubmit = (e) => {
+      e.preventDefault();
+      const h = parseFloat(document.getElementById("bmiHeight").value) / 100;
+      const w = parseFloat(document.getElementById("bmiWeight").value);
+      if (!h || !w) return;
+      const bmi = (w / (h * h)).toFixed(1);
+      document.getElementById("bmiValue").textContent = `BMI: ${bmi}`;
+      let label = "Normal Weight";
+      let cls = "badge-teal";
+      if (bmi < 18.5) { label = "Underweight"; cls = "badge-coral"; }
+      else if (bmi >= 25 && bmi < 30) { label = "Overweight"; cls = "badge-coral"; }
+      else if (bmi >= 30) { label = "Obese — Consult Physician"; cls = "badge-danger"; }
+      document.getElementById("bmiCategoryWrap").innerHTML = `<span class="badge ${cls}">${label}</span>`;
+      document.getElementById("bmiResultBox").style.display = "block";
+    };
+
+    async function init() {
+      if (isAuthenticated && user.role === "PATIENT") {
+        try {
+          const res = await apiRequest("/diet");
+          livePlan = res.data.plan;
+          const badge = document.getElementById("dietSyncBadge");
+          badge.className = "badge badge-teal";
+          badge.textContent = "Synced to Patient Record";
+          renderPlan(livePlan.meals, livePlan.planName, true);
+          renderWater(livePlan.waterDrank, livePlan.targetWaterGlasses || 8);
+          return;
+        } catch {
+          // fall back to template mode
+        }
+      }
+      renderPlan(dietPlans.diabetes.meals, dietPlans.diabetes.title, false);
+      renderWater(localWater, 8);
+    }
+
+    init();
+  </script>
 </body>
 </html>

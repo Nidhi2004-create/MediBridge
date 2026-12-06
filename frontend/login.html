@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | MediBridge Healthcare Platform</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      background-color: var(--bg-offwhite);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+    }
+    .auth-brand-pane {
+      background-color: var(--brand-teal);
+      background-image: radial-gradient(rgba(220, 239, 235, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--bg-white);
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .auth-form-pane {
+      background-color: var(--bg-white);
+      padding: 40px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 470px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-offwhite);
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+    .auth-tab {
+      padding: 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .auth-tab.active {
+      background: var(--bg-white);
+      color: var(--brand-teal);
+      box-shadow: var(--shadow-xs);
+    }
+    .demo-box {
+      margin-top: 22px;
+      padding: 16px;
+      background: var(--brand-mint-soft);
+      border: 1px dashed var(--brand-teal);
+      border-radius: var(--radius-md);
+    }
+    .demo-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .brand-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(220, 239, 235, 0.2);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+    .brand-feature-item i {
+      color: var(--brand-coral);
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-brand-pane { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-brand-pane">
+      <div>
+        <a href="/index.html" style="display:flex; align-items:center; gap:12px; color:#fff;">
+          <div style="width:46px; height:46px; border-radius:12px; background:#fff; display:grid; place-items:center; box-shadow:0 6px 16px rgba(0,0,0,0.12);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M4 13h3.2l2.1-5.2L13 17l2.3-4H20" stroke="#147D78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="19.5" cy="7.5" r="2.5" fill="#F08A5D"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:22px; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif;">MediBridge</div>
+            <div style="font-size:12px; color:var(--brand-mint);">Connected Care. Better Living.</div>
+          </div>
+        </a>
+
+        <h1 style="font-size:34px; font-weight:800; margin-top:44px; line-height:1.18;">
+          Coordinated Care Built on Trust & Clarity
+        </h1>
+        <p style="margin-top:14px; color:var(--brand-mint); font-size:15px; line-height:1.65;">
+          One secure platform connecting patients, physicians, care coordinator nurses, and authorized family caregivers.
+        </p>
+
+        <div style="margin-top:28px;">
+          <div class="brand-feature-item"><i class="fa-solid fa-file-prescription"></i><span>Doctor-verified prescriptions synced to daily schedules</span></div>
+          <div class="brand-feature-item"><i class="fa-solid fa-bell"></i><span>Automated missed-dose nurse follow-up & family alerts</span></div>
+          <div class="brand-feature-item"><i class="fa-solid fa-shield-halved"></i><span>Granular patient consent & encrypted document vault</span></div>
+        </div>
+      </div>
+
+      <div style="font-size:12.5px; color:var(--brand-mint); opacity:0.9;">
+        Role-based JWT authentication • Least-privilege access control
+      </div>
+    </aside>
+
+    <main class="auth-form-pane">
+      <div class="auth-card">
+        <div style="margin-bottom:22px;">
+          <a href="/index.html" style="font-size:13px; font-weight:600; color:var(--text-muted);"><i class="fa-solid fa-arrow-left"></i> Back to MediBridge Home</a>
+          <h2 style="font-size:26px; font-weight:800; margin-top:10px;">Sign in to your workspace</h2>
+          <p style="font-size:14px; color:var(--text-muted); margin-top:2px;">Access your clinical, patient, caregiver, or admin dashboard</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabSignIn">Sign In</button>
+          <button type="button" class="auth-tab" id="tabRegister">Create Account</button>
+        </div>
+
+        <div id="authFeedback" style="display:none; padding:12px 14px; border-radius:10px; font-size:13px; font-weight:600; margin-bottom:16px;"></div>
+
+        <!-- SIGN IN FORM -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <a href="#" id="forgotPasswordLink" style="font-size:13px; font-weight:600;">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="btnLoginSubmit">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+
+          <div class="demo-box">
+            <div style="font-size:12px; font-weight:700; color:var(--brand-teal);">
+              <i class="fa-solid fa-bolt" style="color:var(--brand-coral);"></i> Development Demo Accounts (Password: <code>Demo@123</code>)
+            </div>
+            <div class="demo-pills">
+              <button type="button" class="btn btn-sm btn-outline demo-fill" data-email="aarav@example.com"><i class="fa-solid fa-hospital-user"></i> Patient</button>
+              <button type="button" class="btn btn-sm btn-outline demo-fill" data-email="dr.sharma@example.com"><i class="fa-solid fa-user-doctor"></i> Doctor</button>
+              <button type="button" class="btn btn-sm btn-outline demo-fill" data-email="nurse.priya@example.com"><i class="fa-solid fa-user-nurse"></i> Nurse</button>
+              <button type="button" class="btn btn-sm btn-outline demo-fill" data-email="ananya@example.com"><i class="fa-solid fa-people-roof"></i> Family</button>
+              <button type="button" class="btn btn-sm btn-outline demo-fill" data-email="admin@medibridge.in"><i class="fa-solid fa-shield-halved"></i> Admin</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">Account Role</label>
+            <select class="form-control" id="regRole">
+              <option value="PATIENT">Patient</option>
+              <option value="FAMILY_MEMBER">Family Member / Caregiver</option>
+              <option value="DOCTOR">Doctor (Requires Admin Verification)</option>
+              <option value="NURSE">Nurse / Care Coordinator (Requires Admin Verification)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="regName" required>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="regEmail" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="text" class="form-control" id="regPhone" placeholder="+91-...">
+            </div>
+          </div>
+
+          <div id="regPatientFields" class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Age</label>
+              <input type="number" class="form-control" id="regAge" value="35" min="1" max="120">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Blood Group</label>
+              <select class="form-control" id="regBlood">
+                <option value="B+">B+</option><option value="O+">O+</option><option value="A+">A+</option>
+                <option value="AB+">AB+</option><option value="O-">O-</option><option value="A-">A-</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="regDoctorFields" style="display:none;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Specialty</label>
+                <input type="text" class="form-control" id="regSpecialty" placeholder="General Physician">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Medical Reg. No.</label>
+                <input type="text" class="form-control" id="regRegNo" placeholder="MCI-...">
+              </div>
+            </div>
+          </div>
+
+          <div id="regNurseFields" style="display:none;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Nursing License No.</label>
+                <input type="text" class="form-control" id="regLicense" placeholder="RN-...">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Department</label>
+                <input type="text" class="form-control" id="regDept" placeholder="Care Coordination">
+              </div>
+            </div>
+          </div>
+
+          <div id="regFamilyFields" style="display:none;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Patient Email (to request link)</label>
+                <input type="email" class="form-control" id="regPatientEmail" placeholder="aarav@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Relationship</label>
+                <input type="text" class="form-control" id="regRelation" placeholder="Daughter / Son / Spouse">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password (min 6 characters)</label>
+            <input type="password" class="form-control" id="regPassword" minlength="6" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="btnRegSubmit">Create Account</button>
+        </form>
+
+        <!-- FORGOT / RESET PASSWORD FORM -->
+        <div id="resetSection" style="display:none;">
+          <h3 style="font-size:18px; font-weight:700; margin-bottom:8px;">Reset Password</h3>
+          <form id="forgotForm">
+            <div class="form-group">
+              <label class="form-label">Registered Email</label>
+              <input type="email" class="form-control" id="forgotEmail" required>
+            </div>
+            <button type="submit" class="btn btn-secondary" style="width:100%; margin-bottom:14px;">Request Reset Token</button>
+          </form>
+          <form id="resetConfirmForm">
+            <div class="form-group">
+              <label class="form-label">Reset Token</label>
+              <input type="text" class="form-control" id="resetTokenInput" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input type="password" class="form-control" id="resetNewPassword" minlength="6" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Password Reset</button>
+          </form>
+          <button type="button" class="btn btn-outline btn-sm" id="backToLoginBtn" style="margin-top:12px;">Back to Sign In</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { apiRequest, setSession } from "/js/core/api.js";
+    import { getDashboardPathForRole } from "/js/core/auth.js";
+
+    const feedback = document.getElementById("authFeedback");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const resetSection = document.getElementById("resetSection");
+    const tabSignIn = document.getElementById("tabSignIn");
+    const tabRegister = document.getElementById("tabRegister");
+
+    function showFeedback(msg, ok = false) {
+      feedback.style.display = "block";
+      feedback.textContent = msg;
+      feedback.style.background = ok ? "var(--status-success-bg)" : "var(--status-danger-bg)";
+      feedback.style.color = ok ? "var(--status-success-text)" : "var(--status-danger-text)";
+    }
+
+    function setTab(mode) {
+      feedback.style.display = "none";
+      resetSection.style.display = "none";
+      if (mode === "register") {
+        tabRegister.classList.add("active");
+        tabSignIn.classList.remove("active");
+        registerForm.style.display = "block";
+        loginForm.style.display = "none";
+      } else {
+        tabSignIn.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.style.display = "block";
+        registerForm.style.display = "none";
+      }
+    }
+
+    tabSignIn.onclick = () => setTab("login");
+    tabRegister.onclick = () => setTab("register");
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "register") setTab("register");
+    if (params.get("role")) {
+      const r = params.get("role").toUpperCase();
+      const sel = document.getElementById("regRole");
+      if ([...sel.options].some((o) => o.value === r)) {
+        sel.value = r;
+        sel.dispatchEvent(new Event("change"));
+      }
+    }
+
+    document.getElementById("regRole").addEventListener("change", (e) => {
+      const r = e.target.value;
+      document.getElementById("regPatientFields").style.display = r === "PATIENT" ? "grid" : "none";
+      document.getElementById("regDoctorFields").style.display = r === "DOCTOR" ? "block" : "none";
+      document.getElementById("regNurseFields").style.display = r === "NURSE" ? "block" : "none";
+      document.getElementById("regFamilyFields").style.display = r === "FAMILY_MEMBER" ? "block" : "none";
+    });
+
+    document.querySelectorAll(".demo-fill").forEach((btn) => {
+      btn.onclick = () => {
+        document.getElementById("loginEmail").value = btn.dataset.email;
+        document.getElementById("loginPassword").value = "Demo@123";
+      };
+    });
+
+    loginForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnLoginSubmit");
+      btn.disabled = true;
+      try {
+        const res = await apiRequest("/auth/login", {
+          method: "POST",
+          body: JSON.stringify({
+            email: document.getElementById("loginEmail").value.trim(),
+            password: document.getElementById("loginPassword").value
+          })
+        }, false);
+        setSession(res.data);
+        showFeedback("Sign in successful. Redirecting...", true);
+        window.location.href = getDashboardPathForRole(res.data.user.role);
+      } catch (err) {
+        showFeedback(err.message, false);
+        btn.disabled = false;
+      }
+    };
+
+    registerForm.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnRegSubmit");
+      btn.disabled = true;
+      try {
+        const role = document.getElementById("regRole").value;
+        const res = await apiRequest("/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            role,
+            name: document.getElementById("regName").value.trim(),
+            email: document.getElementById("regEmail").value.trim(),
+            phone: document.getElementById("regPhone").value.trim(),
+            password: document.getElementById("regPassword").value,
+            age: document.getElementById("regAge").value,
+            bloodGroup: document.getElementById("regBlood").value,
+            specialty: document.getElementById("regSpecialty").value.trim(),
+            registrationNumber: document.getElementById("regRegNo").value.trim(),
+            licenseNumber: document.getElementById("regLicense").value.trim(),
+            department: document.getElementById("regDept").value.trim(),
+            patientEmail: document.getElementById("regPatientEmail").value.trim(),
+            relationship: document.getElementById("regRelation").value.trim()
+          })
+        }, false);
+
+        if (res.data.requiresApproval) {
+          showFeedback("Account registered! Awaiting administrator verification before sign-in.", true);
+          btn.disabled = false;
+          return;
+        }
+        setSession(res.data);
+        window.location.href = getDashboardPathForRole(res.data.user.role);
+      } catch (err) {
+        showFeedback(err.message, false);
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById("forgotPasswordLink").onclick = (e) => {
+      e.preventDefault();
+      loginForm.style.display = "none";
+      registerForm.style.display = "none";
+      resetSection.style.display = "block";
+      feedback.style.display = "none";
+    };
+
+    document.getElementById("backToLoginBtn").onclick = () => setTab("login");
+
+    document.getElementById("forgotForm").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiRequest("/auth/forgot-password", {
+          method: "POST",
+          body: JSON.stringify({ email: document.getElementById("forgotEmail").value.trim() })
+        }, false);
+        const tokenNote = res.data?.devResetToken ? ` Dev Reset Token: ${res.data.devResetToken}` : "";
+        showFeedback(res.message + tokenNote, true);
+        if (res.data?.devResetToken) {
+          document.getElementById("resetTokenInput").value = res.data.devResetToken;
+        }
+      } catch (err) {
+        showFeedback(err.message, false);
+      }
+    };
+
+    document.getElementById("resetConfirmForm").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const res = await apiRequest("/auth/reset-password", {
+          method: "POST",
+          body: JSON.stringify({
+            token: document.getElementById("resetTokenInput").value.trim(),
+            newPassword: document.getElementById("resetNewPassword").value
+          })
+        }, false);
+        showFeedback(res.message, true);
+        setTimeout(() => setTab("login"), 1200);
+      } catch (err) {
+        showFeedback(err.message, false);
+      }
+    };
+  </script>
+</body>
+</html>

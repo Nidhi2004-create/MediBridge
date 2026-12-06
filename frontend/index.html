@@ -1,48 +1,562 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediBridge — Connected Care. Better Living.</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <style>
+    body { background-color: var(--bg-white); }
+
+    .site-nav {
+      height: 60px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .site-nav-inner {
+      max-width: 1120px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-center a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nav-center a:hover { color: var(--text-dark); }
+
+    /* Apple-style Editorial Hero */
+    .hero {
+      padding: 84px 24px 56px;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, var(--brand-mint-soft) 0%, #FFFFFF 70%);
+    }
+    .hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-white);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      box-shadow: var(--shadow-xs);
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-coral);
+    }
+    .hero-h1 {
+      font-size: clamp(36px, 5.2vw, 58px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--text-dark);
+      margin-top: 22px;
+    }
+    .hero-h1 span { color: var(--brand-teal); }
+    .hero-sub {
+      font-size: 17.5px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 20px auto 0;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+    .hero-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    /* Linear-style Interactive Product Frame */
+    .preview-stage {
+      max-width: 1020px;
+      margin: 48px auto 0;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      text-align: left;
+    }
+    .preview-chrome {
+      height: 46px;
+      background: var(--bg-offwhite);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .chrome-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .chrome-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+    .preview-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-white);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+    .preview-tab {
+      border: none;
+      background: transparent;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preview-tab.active {
+      background: var(--brand-mint);
+      color: var(--brand-teal);
+    }
+    .preview-body {
+      padding: 28px;
+      min-height: 290px;
+    }
+
+    /* Apple Bento Grid */
+    .container-narrow {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-teal);
+    }
+    .section-h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-dark);
+      margin-top: 8px;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-top: 32px;
+    }
+    .bento-card {
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      background: #F1F6F5;
+    }
+    .bento-7 { grid-column: span 7; }
+    .bento-5 { grid-column: span 5; }
+    .bento-6 { grid-column: span 6; }
+
+    .consent-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+    .switch-pill {
+      width: 34px;
+      height: 19px;
+      border-radius: 99px;
+      background: var(--brand-teal);
+      position: relative;
+    }
+    .switch-pill::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      top: 2px;
+      right: 2px;
+    }
+    .switch-pill.off { background: var(--border-strong); }
+    .switch-pill.off::after { right: auto; left: 2px; }
+
+    /* Minimalist Role Entry List */
+    .role-list {
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bg-white);
+      overflow: hidden;
+      margin-top: 28px;
+    }
+    .role-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-dark);
+      transition: background-color 0.14s ease;
+    }
+    .role-row:last-child { border-bottom: none; }
+    .role-row:hover { background-color: var(--bg-offwhite); }
+    .role-row:hover .role-arrow { transform: translateX(4px); color: var(--brand-teal); }
+    .role-arrow {
+      color: var(--text-muted);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    @media (max-width: 900px) {
+      .nav-center { display: none; }
+      .bento-7, .bento-5, .bento-6 { grid-column: span 12; }
+    }
+  </style>
 </head>
 <body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="/index.html" style="display:flex; align-items:center; gap:10px;">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13h3.2l2.1-5.2L13 17l2.3-4H20" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="19.5" cy="7.5" r="2.5" fill="#F08A5D"/>
+          </svg>
+        </div>
+        <span class="brand-name">MediBridge</span>
+      </a>
 
-<!-- TOP BAR WITH LOGO -->
-<div class="top-bar">
-  <img src="logo.png" class="top-logo">
-</div>
+      <nav class="nav-center">
+        <a href="/list.html">Specialists</a>
+        <a href="/book.html">Appointments</a>
+        <a href="/diet.html">Nutrition</a>
+      </nav>
 
-<!-- MAIN CONTENT -->
-<div class="main-content">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="badge badge-teal" id="sysHealthBadge" style="font-size:11px;">Checking...</span>
+        <a href="/login.html" class="btn btn-primary btn-sm" id="navAuthBtn">Sign In</a>
+      </div>
+    </div>
+  </header>
 
-  <div class="heading-wrapper">
-      <h1 class="role-heading">Choose your role below:</h1>
-  </div>
-
-  <div class="role-container">
-
-    <!-- Doctor Card -->
-    <div class="role-card" onclick="window.location.href='doctor-login.html'">
-      <img src="d-card.jpg" class="role-image">
-      <h3>Doctor</h3>
-      <p>Manage appointments, prescriptions & patient records.</p>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>Connected Care. Better Living.</span>
+      </div>
+      <h1 class="hero-h1">
+        Healthcare coordination,<br><span>designed around real life.</span>
+      </h1>
+      <p class="hero-sub">
+        One calm, unified workspace connecting patients, doctors, care coordinator nurses, and family caregivers — from digital prescriptions to daily adherence.
+      </p>
+      <div class="hero-cta-row">
+        <a href="/login.html" class="btn btn-primary btn-lg">Open Care Workspace <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="/list.html" class="btn btn-outline btn-lg">Find a Specialist</a>
+      </div>
     </div>
 
-    <!-- Patient Card -->
-    <div class="role-card" onclick="window.location.href='patient-login.html'">
-  <img src="p-card.jpg" class="role-image">
-  <h3>Patient</h3>
-  <p>Access your health records & medication schedule.</p>
-</div>
-
-    <!-- Caregiver Card -->
-    <div class="role-card" onclick="window.location.href='caretaker.html'">
-      <img src="c-card.jpg" class="role-image">
-      <h3>Caregiver</h3>
-      <p>Assist patients and manage their daily health updates.</p>
+    <!-- Interactive Product Window Showcase -->
+    <div class="preview-stage">
+      <div class="preview-chrome">
+        <div class="chrome-dots"><span></span><span></span><span></span></div>
+        <div class="preview-tabs">
+          <button type="button" class="preview-tab active" data-tab="patient">Patient Adherence</button>
+          <button type="button" class="preview-tab" data-tab="nurse">Nurse Triage</button>
+          <button type="button" class="preview-tab" data-tab="doctor">Doctor Rx</button>
+        </div>
+        <span style="font-size:11px; color:var(--text-muted); font-family:ui-monospace,monospace;">app.medibridge</span>
+      </div>
+      <div class="preview-body" id="previewStageBody"></div>
     </div>
+  </section>
 
-  </div>
+  <section class="container-narrow">
+    <div class="section-eyebrow">Architecture of Care</div>
+    <h2 class="section-h2">Every participant in sync, without the clutter.</h2>
 
-</div>
+    <div class="bento-grid">
+      <div class="bento-card bento-7">
+        <div>
+          <span class="badge badge-teal">Patient-Controlled Privacy</span>
+          <h3 style="font-size:21px; font-weight:700; margin-top:12px;">Granular Family Consent</h3>
+          <p style="font-size:14px; color:var(--text-muted); margin-top:6px; max-width:460px;">
+            Patients decide exactly which health scopes a family member can view — and can adjust or revoke consent in one tap.
+          </p>
+        </div>
+        <div style="margin-top:20px;">
+          <div class="consent-row"><span>Medication Schedule & Adherence</span><div class="switch-pill"></div></div>
+          <div class="consent-row"><span>Digital Prescriptions</span><div class="switch-pill"></div></div>
+          <div class="consent-row"><span>Full Medical History & Lab Reports</span><div class="switch-pill off"></div></div>
+        </div>
+      </div>
 
+      <div class="bento-card bento-5">
+        <div>
+          <span class="badge badge-coral">Proactive Triage</span>
+          <h3 style="font-size:21px; font-weight:700; margin-top:12px;">Missed-Dose Nurse Loop</h3>
+          <p style="font-size:14px; color:var(--text-muted); margin-top:6px;">
+            When a scheduled dose is missed, MediBridge creates a deduplicated follow-up task for the assigned nurse and logs family outreach.
+          </p>
+        </div>
+        <div style="margin-top:20px; padding:14px; background:var(--bg-white); border:1px solid var(--border-color); border-left:3px solid var(--brand-coral); border-radius:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:12.5px;">
+            <strong>Metformin 500mg • 20:00</strong>
+            <span class="badge badge-coral">Follow-up Open</span>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Nurse Priya contacted daughter Ananya • Resolved 21:15</div>
+        </div>
+      </div>
+
+      <div class="bento-card bento-6" style="padding:0; overflow:hidden;">
+        <div style="display:grid; grid-template-columns:1fr 190px; height:100%;">
+          <div style="padding:28px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge badge-teal">Specialists</span>
+              <h3 style="font-size:20px; font-weight:700; margin-top:10px;">Verified Doctor Booking</h3>
+              <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">Filter by specialty, inspect live slots, and schedule clinic or video consultations.</p>
+            </div>
+            <div style="margin-top:18px;">
+              <a href="/list.html" class="btn btn-outline btn-sm">Browse Directory →</a>
+            </div>
+          </div>
+          <img src="/assets/Stethoscope.jpg" alt="Medical Specialist" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+
+      <div class="bento-card bento-6" style="padding:0; overflow:hidden;">
+        <div style="display:grid; grid-template-columns:1fr 190px; height:100%;">
+          <div style="padding:28px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="badge badge-teal">Daily Wellness</span>
+              <h3 style="font-size:20px; font-weight:700; margin-top:10px;">Clinical Nutrition & Hydration</h3>
+              <p style="font-size:13.5px; color:var(--text-muted); margin-top:6px;">Low-GI diabetic & DASH meal plans paired with BMI and water tracking.</p>
+            </div>
+            <div style="margin-top:18px;">
+              <a href="/diet.html" class="btn btn-outline btn-sm">Open Planner →</a>
+            </div>
+          </div>
+          <img src="/assets/salad.jpg" alt="Healthy Nutrition" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-narrow" style="padding-top:0;">
+    <div class="section-eyebrow">Direct Portal Access</div>
+    <h2 class="section-h2">Built for every member of the care circle.</h2>
+
+    <div class="role-list">
+      <a href="/login.html?role=PATIENT" class="role-row">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="stat-icon"><i class="fa-solid fa-hospital-user"></i></div>
+          <div>
+            <strong style="font-size:15px;">Patient Portal</strong>
+            <div style="font-size:13px; color:var(--text-muted);">Elderly-friendly medicine checklist, prescriptions, records, consent & emergency alert</div>
+          </div>
+        </div>
+        <span class="role-arrow" style="font-size:13px; font-weight:600;">Sign in <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="/login.html?role=DOCTOR" class="role-row">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="stat-icon"><i class="fa-solid fa-user-doctor"></i></div>
+          <div>
+            <strong style="font-size:15px;">Doctor Clinical Portal</strong>
+            <div style="font-size:13px; color:var(--text-muted);">Consultations, full patient history, digital prescription builder & adherence reports</div>
+          </div>
+        </div>
+        <span class="role-arrow" style="font-size:13px; font-weight:600;">Sign in <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="/login.html?role=NURSE" class="role-row">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="stat-icon coral"><i class="fa-solid fa-user-nurse"></i></div>
+          <div>
+            <strong style="font-size:15px;">Nurse / Care Coordinator</strong>
+            <div style="font-size:13px; color:var(--text-muted);">Structured check-ins, missed-dose follow-ups, family outreach & doctor escalations</div>
+          </div>
+        </div>
+        <span class="role-arrow" style="font-size:13px; font-weight:600;">Sign in <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="/login.html?role=FAMILY_MEMBER" class="role-row">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="stat-icon"><i class="fa-solid fa-people-roof"></i></div>
+          <div>
+            <strong style="font-size:15px;">Family Member / Caregiver</strong>
+            <div style="font-size:13px; color:var(--text-muted);">Consent-scoped tracking, assisted-dose reporting & direct nurse communication</div>
+          </div>
+        </div>
+        <span class="role-arrow" style="font-size:13px; font-weight:600;">Sign in <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="/login.html" class="role-row">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <strong style="font-size:15px;">Platform Administration</strong>
+            <div style="font-size:13px; color:var(--text-muted);">Clinician verification, care team assignments & immutable audit trail</div>
+          </div>
+        </div>
+        <span class="role-arrow" style="font-size:13px; font-weight:600;">Sign in <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid var(--border-color); padding:28px 24px; text-align:center; font-size:12.5px; color:var(--text-muted);">
+    MediBridge Healthcare Coordination Platform • Connected Care. Better Living.
+  </footer>
+
+  <script type="module">
+    import { API_ORIGIN, getAccessToken, getStoredUser } from "/js/core/api.js";
+    import { getDashboardPathForRole } from "/js/core/auth.js";
+
+    const user = getStoredUser();
+    if (getAccessToken() && user?.role) {
+      const btn = document.getElementById("navAuthBtn");
+      btn.textContent = `Open Workspace`;
+      btn.href = getDashboardPathForRole(user.role);
+    }
+
+    fetch(`${API_ORIGIN}/api/health`)
+      .then((r) => r.json())
+      .then((d) => {
+        const b = document.getElementById("sysHealthBadge");
+        b.textContent = d.database === "Connected" ? "● Live" : "Degraded";
+        if (d.database !== "Connected") b.className = "badge badge-coral";
+      })
+      .catch(() => {
+        const b = document.getElementById("sysHealthBadge");
+        b.textContent = "Offline";
+        b.className = "badge badge-coral";
+      });
+
+    const previewViews = {
+      patient: `
+        <div style="display:grid; grid-template-columns:1fr 240px; gap:24px; align-items:center;">
+          <div>
+            <div style="font-size:12px; font-weight:600; color:var(--text-muted);">TODAY'S SCHEDULE • AARAV PATEL</div>
+            <h3 style="font-size:20px; font-weight:700; margin-top:4px; margin-bottom:14px;">Medication Checklist</h3>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="padding:12px 14px; border:1px solid var(--border-color); border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                <div><strong>Metformin 500mg</strong> <span style="font-size:12px; color:var(--text-muted);">• 08:00 AM • Patient confirmed</span></div>
+                <span class="badge badge-teal">Taken</span>
+              </div>
+              <div style="padding:12px 14px; border:1px solid var(--border-color); border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                <div><strong>Telmisartan 40mg</strong> <span style="font-size:12px; color:var(--text-muted);">• 08:30 AM • Patient confirmed</span></div>
+                <span class="badge badge-teal">Taken</span>
+              </div>
+              <div style="padding:12px 14px; border:1px solid rgba(240,138,93,0.45); background:var(--brand-coral-soft); border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                <div><strong>Metformin 500mg</strong> <span style="font-size:12px; color:var(--text-muted);">• 08:00 PM • Due now</span></div>
+                <span class="badge badge-coral">Due</span>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--bg-offwhite); border:1px solid var(--border-color); border-radius:14px; padding:20px; text-align:center;">
+            <svg width="88" height="88" viewBox="0 0 88 88" style="transform:rotate(-90deg);">
+              <circle cx="44" cy="44" r="36" fill="none" stroke="var(--brand-mint)" stroke-width="8"/>
+              <circle cx="44" cy="44" r="36" fill="none" stroke="var(--brand-teal)" stroke-width="8" stroke-dasharray="226.19" stroke-dashoffset="36" stroke-linecap="round"/>
+            </svg>
+            <div style="font-size:24px; font-weight:800; margin-top:8px;">84%</div>
+            <div style="font-size:12px; color:var(--text-muted);">14-Day Adherence</div>
+          </div>
+        </div>
+      `,
+      nurse: `
+        <div>
+          <div style="font-size:12px; font-weight:600; color:var(--text-muted);">CARE COORDINATOR QUEUE • NURSE PRIYA</div>
+          <h3 style="font-size:20px; font-weight:700; margin-top:4px; margin-bottom:14px;">Active Triage & Family Outreach</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div style="padding:16px; border:1px solid rgba(240,138,93,0.45); background:var(--brand-coral-soft); border-radius:12px;">
+              <span class="badge badge-coral">Missed Dose Alert</span>
+              <div style="font-weight:700; margin-top:8px;">Aarav Patel — Metformin 500mg</div>
+              <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Check-in recorded • Daughter Ananya notified for evening support.</p>
+            </div>
+            <div style="padding:16px; border:1px solid var(--border-color); background:var(--bg-offwhite); border-radius:12px;">
+              <span class="badge badge-teal">Doctor Notified</span>
+              <div style="font-weight:700; margin-top:8px;">Check-in Summary Sent</div>
+              <p style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Morning BP 128/82 mmHg stable. Follow-up scheduled for tomorrow.</p>
+            </div>
+          </div>
+        </div>
+      `,
+      doctor: `
+        <div>
+          <div style="font-size:12px; font-weight:600; color:var(--text-muted);">CLINICAL WORKSPACE • DR. SHARMA</div>
+          <h3 style="font-size:20px; font-weight:700; margin-top:4px; margin-bottom:14px;">Digital Prescription & Schedule Sync</h3>
+          <div style="border:1px solid var(--border-color); border-radius:12px; overflow:hidden;">
+            <table class="data-table">
+              <thead><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Auto-Synced Schedule</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Metformin 500mg</strong></td><td>1 Tablet</td><td>Twice daily (1-0-1)</td><td><span class="badge badge-teal">08:00 & 20:00</span></td></tr>
+                <tr><td><strong>Telmisartan 40mg</strong></td><td>1 Tablet</td><td>Once daily (1-0-0)</td><td><span class="badge badge-teal">08:30</span></td></tr>
+                <tr><td><strong>Atorvastatin 10mg</strong></td><td>1 Tablet</td><td>Bedtime (0-0-1)</td><td><span class="badge badge-teal">21:30</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    };
+
+    const stage = document.getElementById("previewStageBody");
+    stage.innerHTML = previewViews.patient;
+    document.querySelectorAll(".preview-tab").forEach((t) => {
+      t.onclick = () => {
+        document.querySelectorAll(".preview-tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        stage.innerHTML = previewViews[t.dataset.tab];
+      };
+    });
+  </script>
 </body>
 </html>

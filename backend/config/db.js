@@ -1,13 +1,17 @@
 const mongoose = require("mongoose");
+const env = require("./env");
+const logger = require("../utils/logger");
 
-const connectDB = async () => {
-    try {
-        const conn = await mongoose.connect("mongodb://127.0.0.1:27017/medibridge");
-        console.log(`MongoDB Connected!`);
-    } catch (error) {
-        console.error("Database connection failed:", error.message);
-        process.exit(1);
-    }
+const connectDB = async (uriOverride = null) => {
+  const mongoUri = uriOverride || env.MONGO_URI;
+  const conn = await mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 5000
+  });
+  logger.info("MongoDB connected", {
+    host: conn.connection.host,
+    name: conn.connection.name
+  });
+  return conn;
 };
 
 module.exports = connectDB;

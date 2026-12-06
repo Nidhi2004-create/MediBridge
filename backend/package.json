@@ -1,14 +1,14 @@
 {
   "name": "backend",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "MediBridge Healthcare Coordination Platform API",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "seed:doctors": "node seedDoctors.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "seed": "node seedDatabase.js",
+    "test": "node --test tests/integration.test.js"
   },
-  "keywords": [],
+  "keywords": ["healthcare", "care-coordination", "medibridge"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -17,8 +17,14 @@
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.3.2",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.20.1",
     "multer": "^2.0.2",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
   }
 }
